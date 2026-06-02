@@ -65,8 +65,22 @@ usually in German.
   axiom, because it does not exclude the locally past lightlike branch from
   \(P\).  Prefer considering a relative directed primitive such as
   \(L^+(O,Q,P,R)\), where \(Q\) marks the local time side at \(O\).
-- Do not fold the lightlike-connected relation into the appendix model until
-  the open local-existence issue has been discussed.
+- In the SDG model, a bare infinitesimal neighbour \(Q \sim O\) does not by
+  itself orient a light cone: nilpotent parameters have no intrinsic sign, and
+  \(t \leftrightarrow -t\) cannot be ruled out by order.
+- The current candidate interpretation of \(L^+(O,Q,P,R)\), when
+  \(O,Q,P,R\) are pairwise neighbouring, is as a synchronized infinitesimal
+  one-parameter family: the timelike marker segment \(OQ\) and the lightlike
+  segment \(PR\) should factor through the same nilpotent parameter \(d\) in
+  the stage algebra.  At multidimensional Weil stages this is a genuine
+  principal/rank-one condition, not a consequence of neighbouring.
+- Treat synchronized one-parameter structure first as an additional property
+  of a tuple of events, not automatically as an existence principle.  An
+  existence axiom for such tuples would amount to postulating synchronously
+  parametrized motion/experiments and needs separate model checking.
+- Do not treat the lightlike-connected relation or any lightlike-existence
+  axiom as settled.  The appendix model sketch records the current candidate
+  interpretation only.
 
 ## Verification
 

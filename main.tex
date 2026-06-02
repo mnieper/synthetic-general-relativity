@@ -268,7 +268,76 @@ infinitesimal use of \(W\); the implication itself is validated by the
 geodesic interpretation.
 \end{proof}
 
-The lightlike-connected relation and the open lightlike-existence axiom are
-not modeled here.  They will require a separate local analysis.
+\subsection{Directed Lightlike Connectedness}
+
+No axiom for lightlike connectedness is part of the present theory.  The
+following is only a model-reading candidate for a future primitive relation
+\(L^+(O,Q,P,R)\), under the local side condition that \(O,Q,P,R\) are
+pairwise neighbouring.
+
+The main point is that \(Q \sim O\) alone does not choose a time orientation.
+At a Weil-algebra stage an infinitesimal difference has no intrinsic sign, so
+the plus sign in \(L^+\) cannot mean that an infinitesimal parameter is
+positive.  Instead it should express that the timelike marker segment \(OQ\)
+and the lightlike segment \(PR\) are sampled by the same infinitesimal
+parameter.
+
+Externally, let \(A\) be a Weil algebra with maximal ideal \(\mathfrak m_A\),
+and let
+\[
+  o,q,p,r \colon \ell A \to M
+\]
+be the generalized points interpreting \(O,Q,P,R\).  After localizing on the
+stage, choose a convex normal neighbourhood so that logarithms and parallel
+transport are defined, and write
+\[
+  \xi = \log_o(q), \qquad v = \log_o(p), \qquad
+  \zeta = \log_p(r).
+\]
+Then \(L^+(O,Q,P,R)\) is read as holding at this stage if, locally, there
+are \(d \in \mathfrak m_A\) and \(U,K \in T_oM(A)\) such that
+\[
+  \xi = dU,
+  \qquad
+  \zeta = d\,\Pi_{o\to p}(K),
+\]
+where \(\Pi_{o\to p}\) denotes parallel transport along the local geodesic
+from \(o\) to \(p\), and
+\[
+  \begin{aligned}
+  &g_o(U,U) \text{ is negative invertible},\\
+  &g_o(K,K)=0,\\
+  &g_o(K,U) \text{ is negative invertible}
+  \end{aligned}
+\]
+for the sign convention \((-+++)\).  Here ``negative invertible'' means that
+the reduced real value is negative.
+
+The common parameter \(d\) is essential.  Replacing \(d\) by \(-d\) reverses
+the two directions \(U\) and \(K\) together and therefore does not switch the
+relative lightlike branch.  By contrast, if the two infinitesimal segments
+are carried by independent parameters of a multidimensional Weil algebra,
+then this candidate relation need not hold.  Thus \(L^+\) describes a
+synchronized infinitesimal one-parameter family, not an arbitrary pair of
+neighbouring lightlike and timelike infinitesimal displacements.
+
+In Minkowski space this reduces to the following local formula.  At a stage
+\(A\), write \(o,q,p,r \in A^4\).  Then \(L^+(O,Q,P,R)\) holds if, locally,
+there are \(d \in \mathfrak m_A\) and \(v,U,K \in A^4\) such that
+\[
+  q-o=dU,\qquad p-o=v,\qquad r-p=dK,
+\]
+with
+\[
+  \begin{aligned}
+  &\eta(U,U) \text{ negative invertible},\\
+  &\eta(K,K)=0,\\
+  &\eta(K,U) \text{ negative invertible}.
+  \end{aligned}
+\]
+
+This remains a candidate interpretation.  In particular, any future
+lightlike-existence axiom has to be checked against this one-parameter
+reading before it is added to the formal theory.
 
 \end{document}
