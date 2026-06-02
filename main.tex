@@ -1,0 +1,274 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\title{Synthetic General Relativity}
+\author{Marc Nieper-Wi\ss kirchen\\Universit\"at Augsburg}
+\date{\today}
+
+\theoremstyle{definition}
+\newtheorem{axiom}{Axiom}[section]
+\newtheorem{definition}{Definition}[section]
+
+\theoremstyle{plain}
+\newtheorem{proposition}[definition]{Proposition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[definition]{Remark}
+
+\begin{document}
+
+\maketitle
+
+\section{The Logical Setting}
+
+The underlying logic is intuitionistic first-order logic with equality.
+Initially, there is one sort, whose elements are called \emph{events}.
+The language may contain primitive relation constants on events.
+
+\begin{definition}
+A primitive binary relation constant is denoted by \(\#\).  We write
+\(P \mathrel{\#} Q\), and read this as ``\(P\) and \(Q\) are remote''.
+The events \(P\) and \(Q\) are \emph{neighbouring} if they are not remote:
+\[
+  P \sim Q
+  \quad:\Longleftrightarrow\quad
+  \neg(P \mathrel{\#} Q).
+\]
+\end{definition}
+
+Intuitively, \(P \mathrel{\#} Q\) is a positive relation of being apart or
+remote.  The relation \(P \sim Q\) says that such remoteness cannot be
+established.  This is weaker than asserting \(P = Q\), and it is compatible
+with \(P\) and \(Q\) being unequal in the sense \(\neg(P=Q)\).
+
+\begin{axiom}
+Remote events are not equal:
+\[
+  P \mathrel{\#} Q \to \neg(P=Q).
+\]
+\end{axiom}
+
+\begin{axiom}
+The remote relation is irreflexive, symmetric, and cotransitive:
+\[
+  \neg(P \mathrel{\#} P),
+  \qquad
+  P \mathrel{\#} Q \to Q \mathrel{\#} P,
+\]
+and
+\[
+  P \mathrel{\#} R \to P \mathrel{\#} Q \lor Q \mathrel{\#} R .
+\]
+\end{axiom}
+
+The cotransitivity axiom says that if \(P\) is remote from \(R\), then any
+third event \(Q\) is remote from at least one of them.  This is the usual
+form of a constructive apartness axiom and is exactly what makes the
+negation of remoteness transitive.
+
+\begin{proposition}
+Neighbouring is an equivalence relation on events.
+\end{proposition}
+
+\begin{proof}
+Reflexivity is irreflexivity of \(\#\).  Symmetry follows from symmetry of
+\(\#\).  For transitivity, suppose \(P \sim Q\) and \(Q \sim R\).  If
+\(P \mathrel{\#} R\), then by cotransitivity
+\(P \mathrel{\#} Q \lor Q \mathrel{\#} R\), contradicting one of the two
+assumptions.  Hence \(P \sim R\).
+\end{proof}
+
+\begin{definition}
+One primitive binary relation constant is denoted by \(T\).  We write
+\(P \mathrel{T} Q\), and read this as ``\(P Q\) is timelike''.
+\end{definition}
+
+Intuitively, \(P \mathrel{T} Q\) says that, at least locally, the two events
+lie on a timelike geodesic.
+
+\begin{axiom}
+The timelike relation is reflexive and symmetric:
+\[
+  P \mathrel{T} P
+  \qquad\text{and}\qquad
+  P \mathrel{T} Q \to Q \mathrel{T} P .
+\]
+\end{axiom}
+
+Reflexivity says that an event lies on a timelike geodesic through itself.
+Symmetry says that the timelike relation does not yet carry a time
+orientation.
+
+\begin{definition}
+A primitive ternary relation constant is denoted by \(W\).  We write
+\(W(P,Q,R)\), and read this as ``\(P,Q,R\) lie in this order on a
+worldline''.
+\end{definition}
+
+Intuitively, \(W(P,Q,R)\) describes an ordered infinitesimal piece of a
+worldline.  At this stage \(W\) is primitive; it is not yet defined in terms
+of worldlines as separate objects.
+
+\begin{axiom}
+If \(P,Q,R\) are pairwise neighbouring and \(W(P,Q,R)\), then all three
+pairs are timelike:
+\[
+  P \sim Q \land Q \sim R \land P \sim R \land W(P,Q,R)
+  \to
+  P \mathrel{T} Q \land Q \mathrel{T} R \land P \mathrel{T} R .
+\]
+\end{axiom}
+
+This is a local axiom about infinitesimal neighbourhoods.  It is not meant
+to impose a global causal condition on arbitrary triples of events.
+
+\appendix
+
+\section{A Differential-Geometric Model}
+
+The axioms are intended to be interpreted internally in a topos used in
+synthetic differential geometry.  For the model discussion we take
+\(\mathcal E\) to be a well-adapted smooth topos, such as the
+Cahiers--Dubuc topos, in which ordinary smooth manifolds embed fully
+faithfully and Weil-algebra stages are available.  The logic used above is
+then the internal intuitionistic logic of \(\mathcal E\).
+
+\begin{definition}
+A \emph{differential-geometric spacetime model} for the present stage
+consists of a Lorentzian manifold \((M,g)\), regarded as an object of
+\(\mathcal E\).  The sort of events is interpreted by \(M\).
+\end{definition}
+
+Thus an event is, internally, a point of the spacetime object \(M\).  From
+the external point of view one should also allow generalized points of
+\(M\), including points with nilpotent infinitesimal components.
+
+\subsection{Remoteness}
+
+The remote relation \(\#\) is not interpreted as the negation of equality.
+It is interpreted as positive, observable separation.
+
+\begin{definition}
+For generalized points \(P,Q\) of \(M\), define \(P \mathrel{\#} Q\) to hold
+if, locally on \(M\), there is a smooth function \(f\) such that
+\[
+  f(P)-f(Q)
+\]
+is invertible in the stage ring.
+\end{definition}
+
+The smooth functions used in this definition are part of the semantic
+model.  They are not added to the first-order language of the theory, whose
+only primitive relation here is \(\#\).
+
+\begin{proposition}
+This interpretation satisfies the stated axioms for \(\#\).
+\end{proposition}
+
+\begin{proof}
+Irreflexivity follows because \(f(P)-f(P)=0\), and \(0\) is not invertible.
+Symmetry follows because the negative of an invertible element is
+invertible.
+
+For cotransitivity, suppose that \(f(P)-f(R)\) is invertible.  For any
+third point \(Q\),
+\[
+  f(P)-f(R) = \bigl(f(P)-f(Q)\bigr)+\bigl(f(Q)-f(R)\bigr).
+\]
+At a Weil-algebra stage the ring is local, so if a sum is invertible, at
+least one summand is invertible.  Hence \(P \mathrel{\#} Q\) or
+\(Q \mathrel{\#} R\).  Finally, if \(P=Q\), then every difference
+\(f(P)-f(Q)\) is zero, so \(P \mathrel{\#} Q\) implies \(\neg(P=Q)\).
+\end{proof}
+
+\subsection{Neighbouring}
+
+By definition, \(P \sim Q\) means \(\neg(P \mathrel{\#} Q)\).  With the
+above interpretation, this says that no local smooth observable separates
+\(P\) and \(Q\) by an invertible value difference.
+
+At a Weil-algebra stage, this is equivalent to saying that \(P\) and \(Q\)
+have the same reduced point.  In a local coordinate chart this can be read
+as follows: all coordinate differences are nilpotent, and therefore, by
+Taylor expansion, every local smooth function difference \(f(P)-f(Q)\) is
+nilpotent.  Conversely, if the reduced points are different, a local smooth
+function can separate them by a nonzero real value, hence by an invertible
+difference.
+
+Thus \(\sim\) is interpreted as infinitesimal neighbouring of arbitrary
+order, or equivalently as lying in the same formal monad.  It is not
+equality.  In particular, \(P \sim Q\) may hold together with
+\(\neg(P=Q)\).
+
+\begin{remark}
+The relation \(\#\) is deliberately not a test for every causal difference
+between infinitesimal directions.  If two generalized points lie over the
+same reduced event but have different infinitesimal tangent directions, they
+may still be neighbouring.  Causal distinctions between such infinitesimal
+directions have to be expressed by the causal primitives, not by remoteness.
+\end{remark}
+
+\subsection{Timelike Connectedness}
+
+The relation \(P \mathrel{T} Q\) is interpreted locally by timelike
+geodesics.  Namely, \(P \mathrel{T} Q\) holds if, locally, there is a
+timelike geodesic whose image contains both \(P\) and \(Q\).  The reflexive
+case is included by allowing the same event to occur as both points on a
+timelike geodesic through that event.
+
+This validates the current axioms for \(T\).  Reflexivity follows from the
+existence of timelike tangent directions and local geodesics through each
+event.  Symmetry follows by reversing the parametrization of a geodesic.
+
+In a sufficiently small convex normal neighbourhood, this agrees with the
+usual differential-geometric picture: two sufficiently close ordinary points
+are joined by a unique geodesic, and the relation \(P \mathrel{T} Q\) can be
+tested by the causal type of that geodesic.  For generalized infinitesimal
+points, however, it is better to keep the geodesic reading primary rather
+than to test the sign of a squared infinitesimal distance.
+
+\begin{remark}
+This is a local interpretation.  Globally, geodesic connectedness can fail
+or be non-unique, and it can be affected by conjugate points, incomplete
+geodesics, or causal pathologies.  The present axioms should therefore not
+be read as global statements about arbitrary distant events.
+\end{remark}
+
+\subsection{Worldline Order}
+
+The relation \(W(P,Q,R)\) is interpreted locally by an oriented timelike
+geodesic segment.  Thus \(W(P,Q,R)\) means that, locally, there is a
+timelike geodesic \(\gamma\) and parameters in the displayed order whose
+images are \(P,Q,R\).
+
+The exact formal treatment of order on infinitesimal parameters is not yet
+part of the axioms.  For the present model check, it is enough that any
+instance of \(W(P,Q,R)\) places the three events on one local timelike
+geodesic in the indicated order.
+
+\begin{proposition}
+The differential-geometric interpretation validates the current axiom for
+\(W\).
+\end{proposition}
+
+\begin{proof}
+Assume \(W(P,Q,R)\).  By interpretation, the three events lie on a common
+local timelike geodesic.  Hence each pair lies on a timelike geodesic, so
+\[
+  P \mathrel{T} Q,\qquad Q \mathrel{T} R,\qquad P \mathrel{T} R .
+\]
+The neighbouring hypotheses in the axiom express the intended local
+infinitesimal use of \(W\); the implication itself is validated by the
+geodesic interpretation.
+\end{proof}
+
+The lightlike-connected relation and the open lightlike-existence axiom are
+not modeled here.  They will require a separate local analysis.
+
+\end{document}
